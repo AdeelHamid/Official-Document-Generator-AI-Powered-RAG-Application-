@@ -1,0 +1,22 @@
+/* static/css/styles.css */
+
+/* Ensure images are properly sized */
+.carousel-inner img {
+    width: 90%; /* Image width to cover the carousel */
+    height: 90%; /* Adjust the height to cover the carousel height */
+    margin: auto;
+    
+}
+
+/* Optional: Adjust the carousel height */
+.carousel {
+    height: 400px; /* Set to your desired height */
+}
+
+.carousel-inner {
+    height: 90%;
+}
+
+.carousel-item {
+    height: 90%;
+}

@@ -1,0 +1,11 @@
+{% extends 'documents/base.html' %}
+
+{% block title %}View Document{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ document.title }}</h2>
+    <div>{{ document.content|safe }}</div>
+    <a href="{% url 'download_document' document.pk %}" class="btn btn-primary">Download</a>
+</div>
+{% endblock %}

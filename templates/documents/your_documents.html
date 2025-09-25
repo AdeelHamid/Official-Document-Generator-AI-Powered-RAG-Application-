@@ -1,0 +1,33 @@
+{% extends 'documents/base.html' %}
+
+{% block title %}Your Documents{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Your Generated Documents</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for document in documents %}
+            <tr>
+                <td>{{ document.title }}</td>
+                <td>{{ document.created_at }}</td>
+                <td>
+                    <a class="btn btn-info btn-sm" href="{% url 'view_document' document.id %}">View</a>
+                    <a class="btn btn-success btn-sm" href="{% url 'download_document' document.pk %}">Download as PDF</a>
+                    <a href="{% url 'delete_document' document.pk %}" class="btn btn-danger">Delete</a>
+                    <a href="{% url 'download_document_as_word' document.pk %}" class="btn btn-primary">Download as Word</a>
+
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

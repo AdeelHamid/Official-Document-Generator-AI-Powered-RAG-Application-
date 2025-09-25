@@ -1,0 +1,111 @@
+{% extends 'documents/base.html' %}
+
+{% load static %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="jumbotron text-center mt-4">
+    <h1>Welcome to Official Document Generator</h1>
+    <p>Your AI-Powered Document Generation Tool</p>
+</div>
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+      <div class="carousel-item active">
+          <img src="{% static 'images/1.jpg' %}" class="d-block w-100" alt="Image 1">
+      </div>
+      <div class="carousel-item" data-interval="1000">
+          <img src="{% static 'images/2.jpg' %}" class="d-block w-100" alt="Image 2">
+      </div>
+      <div class="carousel-item" data-interval="1000">
+          <img src="{% static 'images/3.jpg' %}" class="d-block w-100" alt="Image 3">
+      </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<script>
+  // Initialize the carousel with automatic cycling and a 2-second interval
+  var myCarousel = document.querySelector('#carouselExample');
+  var carousel = new bootstrap.Carousel(myCarousel, {
+      interval: 2000
+  });
+</script>
+
+<!-- carousal -->
+
+<div class="jumbotron text-center">
+    <h1>Let me Create for You Artificially!</h1>
+    <div class="jumbotron text-center mt-4">
+      {% if user.is_authenticated %}
+          <a class="btn btn-primary btn-lg" href="{% url 'generate_document' %}">Generate a Document</a>
+      {% else %}
+          <a class="btn btn-primary btn-lg" href="{% url 'login' %}">Login to Generate a Document</a>
+      {% endif %}
+  </div>
+    
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <!-- Memo Card -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="{% static 'images/1m.jpg' %}" class="card-img-top" alt="Memo">
+                <div class="card-body">
+                    <h5 class="card-title">Memo</h5>
+                    <p class="card-text">Create professional memos with ease. Perfect for internal communication and quick updates.</p>
+                    {% if user.is_authenticated %}
+                      <a class="btn btn-primary" href="{% url 'generate_document' %}">Create Memo</a>
+                    {% else %}
+                      <a class="btn btn-primary" href="{% url 'login' %}">Login to Create Memo</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <!-- Proposal Card -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="{% static 'images/2p.jpg' %}" class="card-img-top" alt="Proposal">
+                <div class="card-body">
+                    <h5 class="card-title">Proposal</h5>
+                    <p class="card-text">Generate comprehensive proposals for projects, funding, or partnerships with our tool.</p>
+                    {% if user.is_authenticated %}
+                      <a class="btn btn-primary" href="{% url 'generate_document' %}">Create Proposals</a>
+                    {% else %}
+                      <a class="btn btn-primary" href="{% url 'login' %}">Login to Create Proposals</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <!-- Policy Document Card -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="{% static 'images/3d.jpg' %}" class="card-img-top" alt="Policy Document">
+                <div class="card-body">
+                    <h5 class="card-title">Policy Document</h5>
+                    <p class="card-text">Draft detailed policy documents with our easy-to-use generator, ensuring clarity and compliance.</p>
+                    {% if user.is_authenticated %}
+                      <a class="btn btn-primary" href="{% url 'generate_document' %}">Create Policy Documents</a>
+                    {% else %}
+                      <a class="btn btn-primary" href="{% url 'login' %}">Login to Create Policy Documents</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+{% endblock %}

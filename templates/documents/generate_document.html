@@ -1,0 +1,48 @@
+{% extends 'documents/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Generate Document{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center">Generate Your Official Document</h2>
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="p-3 mb-2 text-green bg-warning rounded">
+            <p>Just fill the required fields, write a prompt what exactly you want to create with us! you will find an
+                extra ordinary solution for your document, let have a fun and enjoy with ease of use. <button class="btn btn-sm btn-danger" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">Get more Details</button></p>
+        </div>     
+    </div>
+            
+
+        <div class="offcanvas offcanvas-start bg-success text-white" data-bs-scroll="true" tabindex="-1" id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasWithBothOptionsLabel">Instructions to Generate Documents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <p class="bg-success">Documents are type based and are formatted on the basis of its types, so properly the select the type of the 
+                document which you are interested to create, and it is recommended that in the prompt specify the type of document for more accuracy. Like for example
+                if you want to create the memo, start with the keywords <br>"Write a memo.... 
+            </p>
+          </div>
+        </div>
+        
+    </div>
+    <form method="post" class="form-group">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-primary mt-3">Generate Document</button>
+    </form>
+</div>
+
+{% if generated_document %}
+<div class="container mt-4">
+    <h3 class="text-center">Generated Document Preview</h3>
+    <div class="border p-4 mt-2" style="background-color: #f9f9f9;">
+        <pre>{{ generated_document }}</pre>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
